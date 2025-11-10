@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Animal Cruelty - The Conscious Creature Project</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; background-color: #F9FAFB; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#4B5563',
+                        'accent': '#10B981',
+                        'danger': '#EF4444',
+                    }
+                }
+            }
+        }
+        
+        function handleReportSubmit(event) {
+            event.preventDefault();
+            const form = document.getElementById('report-form');
+            const feedbackElement = document.getElementById('report-form-feedback');
+            const button = form.querySelector('button[type="submit"]');
+
+            const location = form.querySelector('input[placeholder*="Location"]').value.trim();
+            const description = form.querySelector('textarea').value.trim();
+
+            if (!location || !description) {
+                feedbackElement.textContent = "Please provide the location and a detailed description.";
+                feedbackElement.classList.remove('hidden', 'text-accent');
+                feedbackElement.classList.add('text-danger');
+                return;
+            }
+
+            button.disabled = true;
+            button.innerHTML = '<svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Sending Report...';
+
+            setTimeout(() => {
+                form.reset();
+                button.disabled = false;
+                button.innerHTML = 'Submit Confidential Report';
+                feedbackElement.textContent = "Thank you. Your confidential report has been submitted. Our team is now reviewing the details.";
+                feedbackElement.classList.remove('hidden', 'text-danger');
+                feedbackElement.classList.add('text-accent');
+            }, 2000);
+        }
+    </script>
+</head>
+<body class="text-primary">
+
+   <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <h1 class="text-3xl font-extrabold text-accent">
+                <a href="index.html">The Conscious Creature Project</a>
+            </h1>
+            <nav class="space-x-4 sm:space-x-8 flex items-center">
+                <a href="donate.html" class="text-primary hover:text-accent font-medium transition duration-150">Donate</a>
+                <a href="volunteer.html" class="text-primary hover:text-accent font-medium transition duration-150">Volunteer</a>
+                <!-- Only EMERGENCY REPORT link remains in the navigation -->
+                 <!-- SNIPPET: Emergency Call Link -->
+<a href="tel:+18005557297" class="text-danger hover:text-red-700 font-semibold transition duration-300 hidden sm:inline-block">
+    Call: +91 9825064049
+</a>
+                <a href="report.html" class="bg-danger text-white px-4 py-2 rounded-full font-semibold shadow-md hover:bg-red-600 transition duration-300">
+                    EMERGENCY REPORT
+                </a>
+            </nav>
+        </div>
+    </header>
+
+
+    <!-- Report Section Content -->
+    <section class="py-16 sm:py-24">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-5xl font-extrabold text-danger mb-4">Report Cruelty Immediately</h2>
+            <p class="text-xl text-gray-600 mb-12">If an animal is in immediate danger, please contact local emergency services first. Otherwise, use this confidential form.</p>
+
+            <div class="bg-white p-8 md:p-12 rounded-2xl shadow-2xl border-t-8 border-danger">
+                <h3 class="text-3xl font-bold text-primary mb-6">Confidential Report Form</h3>
+                
+                <form id="report-form" onsubmit="handleReportSubmit(event)">
+                    <p class="text-sm text-gray-500 mb-6 italic">Required fields are marked with an asterisk (*). Your contact info is optional but helpful for follow-up.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <input type="text" placeholder="Your Name (Optional)" class="p-4 border border-gray-300 rounded-xl focus:ring-danger focus:border-danger" />
+                        <input type="email" placeholder="Your Phone Number (Optional)" class="p-4 border border-gray-300 rounded-xl focus:ring-danger focus:border-danger" />
+                    </div>
+                    
+                    <input type="text" placeholder="* Location of Incident (Street Address or Landmark)" required class="mt-4 w-full p-4 border border-gray-300 rounded-xl focus:ring-danger focus:border-danger" />
+                    
+                    <textarea placeholder="* Detailed description of the cruelty or neglect (type of animal, number of animals, condition, dates, frequency of observation, etc.)" required rows="8" class="mt-4 w-full p-4 border border-gray-300 rounded-xl focus:ring-danger focus:border-danger"></textarea>
+
+                    <div id="report-form-feedback" class="mt-6 text-base font-semibold hidden transition duration-300"></div>
+
+                    <button type="submit" class="mt-8 w-full md:w-2/3 bg-danger text-white text-xl px-10 py-4 rounded-full font-bold shadow-lg hover:bg-red-600 transition duration-300 flex items-center justify-center mx-auto">
+                        Submit Confidential Report
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
+            <p>© 2025 Paws & Compassion. Fighting animal cruelty, one life at a time.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

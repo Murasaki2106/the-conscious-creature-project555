@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate - The Conscious Creature Project</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; background-color: #F9FAFB; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#4B5563',
+                        'accent': '#10B981',
+                        'danger': '#EF4444',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="text-primary">
+
+    <!-- Header & Navigation (Consistent across all pages) -->
+<header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <h1 class="text-3xl font-extrabold text-accent">
+                <a href="index.html">The Conscious Creature Project</a>
+            </h1>
+            <nav class="space-x-4 sm:space-x-8 flex items-center">
+                <a href="donate.html" class="text-primary hover:text-accent font-medium transition duration-150">Donate</a>
+                <a href="volunteer.html" class="text-primary hover:text-accent font-medium transition duration-150">Volunteer</a>
+                <!-- Only EMERGENCY REPORT link remains in the navigation -->
+                 <!-- SNIPPET: Emergency Call Link -->
+<a href="tel:+18005557297" class="text-danger hover:text-red-700 font-semibold transition duration-300 hidden sm:inline-block">
+    Call: +91 9825064049
+</a>
+                <a href="report.html" class="bg-danger text-white px-4 py-2 rounded-full font-semibold shadow-md hover:bg-red-600 transition duration-300">
+                    EMERGENCY REPORT
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Donate Section Content -->
+    <section class="py-16 sm:py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-5xl font-extrabold text-accent mb-4">Your Gift Saves a Life</h2>
+            <p class="text-xl text-gray-600 mb-16 max-w-3xl mx-auto">100% of your donation goes directly to rescuing, rehabilitating, and advocating for victims of animal cruelty and neglect.</p>
+
+            <!-- Donation Tiers Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Tier 1: Small -->
+                <div class="bg-white p-8 rounded-2xl shadow-xl transition duration-300 hover:shadow-2xl hover:scale-[1.02] border-t-4 border-accent">
+                    <h4 class="text-3xl font-bold text-primary mb-2">500 Rs - Emergency Warmth</h4>
+                    <p class="text-gray-500 mb-6 h-16 flex items-center justify-center">Provides a warm bed, blanket, and emergency hydration for a rescued animal's first night.</p>
+                    <a href="#" class="inline-block bg-accent text-white px-8 py-3 rounded-full font-semibold hover:bg-emerald-600 transition duration-300 transform hover:-translate-y-0.5 w-full">Donate $35</a>
+                </div>
+
+                <!-- Tier 2: Medium (Recommended) -->
+                <div class="bg-primary text-white p-8 rounded-2xl shadow-2xl ring-4 ring-accent transition duration-300 hover:ring-8 hover:scale-105">
+                    <p class="uppercase text-sm font-bold text-accent mb-2">Most Impactful</p>
+                    <h4 class="text-3xl font-bold mb-2">3000 Rs - Full Medical Exam</h4>
+                    <p class="text-gray-200 mb-6 h-16 flex items-center justify-center">Covers vaccinations, initial blood work, and comprehensive vet check-up for a neglected pet.</p>
+                    <a href="#" class="inline-block bg-accent text-primary px-8 py-3 rounded-full font-bold hover:bg-emerald-400 transition duration-300 transform hover:scale-105 w-full">Donate $150</a>
+                </div>
+
+                <!-- Tier 3: Large -->
+                <div class="bg-white p-8 rounded-2xl shadow-xl transition duration-300 hover:shadow-2xl hover:scale-[1.02] border-t-4 border-accent">
+                    <h4 class="text-3xl font-bold text-primary mb-2">10000 Rs - Rehabilitation Fund</h4>
+                    <p class="text-gray-500 mb-6 h-16 flex items-center justify-center">Funds specialized surgery, long-term physical therapy, or extensive behavioral training.</p>
+                    <a href="#" class="inline-block bg-accent text-white px-8 py-3 rounded-full font-semibold hover:bg-emerald-600 transition duration-300 transform hover:-translate-y-0.5 w-full">Donate $500</a>
+                </div>
+            </div>
+
+            <!-- Custom Donation -->
+            <div class="mt-16 bg-white p-8 rounded-2xl shadow-xl max-w-2xl mx-auto border-l-4 border-accent">
+                <h3 class="text-2xl font-bold mb-4">Make a Custom Donation</h3>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <input type="number" placeholder="Enter Amount ($)" class="flex-grow p-4 border border-gray-300 rounded-xl focus:ring-accent focus:border-accent" />
+                    <button class="bg-accent text-white px-8 py-4 rounded-xl font-bold hover:bg-emerald-600 transition duration-300">Donate Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
+            <p>© 2025 Paws & Compassion. Fighting animal cruelty, one life at a time.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
